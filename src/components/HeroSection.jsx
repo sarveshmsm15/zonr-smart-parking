@@ -24,6 +24,14 @@ export default function HeroSection({ onScrollTo, onOpenPartner }) {
 
   return (
     <section id="hero" ref={heroRef} className="zonr-hero">
+      <div className="zonr-hero__bg-media" aria-hidden="true">
+        <img
+          src="./images/smart-building-hero.jpg"
+          alt="ZONR modern multi-storey smart parking and EV charging facility"
+        />
+        <div className="zonr-hero__bg-overlay" />
+      </div>
+
       <div className="zonr-hero__top-row">
         <div className="zonr-hero__title-left hero-anim">
           <p className="p3-medium zonr-hero__kicker">WILDARION TECHNOLOGIES PRESENTS</p>
@@ -44,11 +52,7 @@ export default function HeroSection({ onScrollTo, onOpenPartner }) {
         </div>
       </div>
 
-      <div className="zonr-hero__centerpiece hero-anim">
-        <img
-          src="./images/smart-building-hero.jpg"
-          alt="ZONR modern multi-storey smart parking and EV charging facility"
-        />
+      <div className="zonr-hero__center-spacer hero-anim">
         <div className="zonr-hero__badge-float p2-medium">
           <span className="zonr-hero__dot-live" />
           <span>ZONR — SMART PARKING. SEAMLESS JOURNEYS.</span>
