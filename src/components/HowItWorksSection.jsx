@@ -31,19 +31,23 @@ export default function HowItWorksSection() {
       });
 
       cards.forEach((card, i) => {
-        gsap.set(card, { y: 260, opacity: 0, rotate: 0 });
+        gsap.set(card, { y: 320, opacity: 0, rotate: 0, scale: 0.94 });
         tl.to(
           card,
           {
             y: i % 2 === 0 ? -8 : 10,
             opacity: 1,
             rotate: tilts[i],
-            duration: 0.25,
+            scale: 1,
+            duration: 0.2,
             ease: 'power2.out'
           },
           i * 0.2
         );
       });
+
+      // Hold all 4 cards visible on screen before unpinning to next section
+      tl.to({}, { duration: 0.2 }, 0.8);
     });
 
     return () => mm.revert();

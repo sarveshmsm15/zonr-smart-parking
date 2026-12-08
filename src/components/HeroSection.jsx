@@ -26,8 +26,8 @@ export default function HeroSection({ onScrollTo, onOpenPartner }) {
     <section id="hero" ref={heroRef} className="zonr-hero">
       <div className="zonr-hero__top-row">
         <div className="zonr-hero__title-left hero-anim">
-          <p className="p2-medium zonr-hero__kicker">WILDARION TECHNOLOGIES PRESENTS</p>
-          <h1 className="h2">
+          <p className="p3-medium zonr-hero__kicker">WILDARION TECHNOLOGIES PRESENTS</p>
+          <h1 className="h4">
             PARKING
             <br />
             SMARTER.
@@ -35,10 +35,8 @@ export default function HeroSection({ onScrollTo, onOpenPartner }) {
         </div>
 
         <div className="zonr-hero__title-right hero-anim">
-          <p className="p2-medium" style={{ marginBottom: '0.5rem' }}>
-            A CONNECTED PARKING &amp; EV CHARGING MARKETPLACE
-          </p>
-          <h2 className="h2">
+          <p className="p3-medium zonr-hero__kicker">A CONNECTED PARKING &amp; EV CHARGING MARKETPLACE</p>
+          <h2 className="h4">
             CHARGING EASIER.
             <br />
             MOVING BETTER.

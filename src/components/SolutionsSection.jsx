@@ -29,12 +29,12 @@ export default function SolutionsSection() {
       <div className="zonr-solutions__big-circle" aria-hidden="true" />
 
       <div className="zonr-solutions__header">
-        <p className="p2-medium" style={{ color: 'var(--c-red)', marginBottom: '0.5rem' }}>
+        <p className="p3-medium" style={{ color: 'var(--c-red)', marginBottom: '0.35rem' }}>
           ONE PLATFORM. MORE POSSIBILITIES FOR EVERY PARKING SPACE.
         </p>
-        <h2 className="h2 zonr-solutions__title">OUR SOLUTIONS</h2>
+        <h2 className="h4 zonr-solutions__title">OUR SOLUTIONS</h2>
         <div className="zonr-solutions__arrow">
-          <ArrowDown size={22} />
+          <ArrowDown size={18} />
         </div>
       </div>
 
@@ -42,12 +42,12 @@ export default function SolutionsSection() {
         <div className="zonr-solutions__left-meta">
           <div>
             <div className="zonr-solutions__counter">
-              <span className="h3">{current.num}</span>
-              <span className="p2-medium" style={{ opacity: 0.7 }}>
+              <span className="h4">{current.num}</span>
+              <span className="p3-medium" style={{ opacity: 0.7 }}>
                 / 0{SOLUTIONS_SLIDES.length}
               </span>
             </div>
-            <p className="p3-medium" style={{ color: 'var(--c-red)', marginTop: '0.25rem' }}>
+            <p className="p3-medium" style={{ color: 'var(--c-red)', marginTop: '0.2rem' }}>
               {current.tag}
             </p>
           </div>
@@ -59,10 +59,10 @@ export default function SolutionsSection() {
                 style={{ width: `${progressPct}%` }}
               />
             </div>
-            <h3 className="h7" style={{ color: 'var(--c-red)', marginBottom: '0.75rem' }}>
+            <h3 className="h8" style={{ color: 'var(--c-red)', marginBottom: '0.5rem' }}>
               {current.title}
             </h3>
-            <p className="p2-medium" style={{ color: 'var(--c-red)', lineHeight: '140%' }}>
+            <p className="p3-medium" style={{ color: 'var(--c-red)', lineHeight: '145%' }}>
               {current.description}
             </p>
           </div>

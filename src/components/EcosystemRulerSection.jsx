@@ -28,7 +28,7 @@ export default function EcosystemRulerSection({ onScrollTo }) {
         <div style={{ color: 'var(--c-red)', marginTop: '0.75rem' }}>
           <ArrowDown size={20} />
         </div>
-        <h2 className="h2 zonr-ecosystem__title">
+        <h2 className="h4 zonr-ecosystem__title">
           PARKING &amp; EV CHARGING, CONNECTED.
         </h2>
 
@@ -81,10 +81,10 @@ export default function EcosystemRulerSection({ onScrollTo }) {
             <p className="p3-medium" style={{ marginBottom: '0.75rem', opacity: 0.85 }}>
               {current.title}
             </p>
-            <blockquote className="h6" style={{ lineHeight: '95%' }}>
+            <blockquote className="h7" style={{ lineHeight: '98%' }}>
               {current.headline}
             </blockquote>
-            <p className="p2-medium-u" style={{ marginTop: '1.5rem' }}>
+            <p className="p3-medium" style={{ marginTop: '1rem', textDecoration: 'underline' }}>
               READ FULL SCENARIO ({current.num} / 0{ECOSYSTEM_STORIES.length})
             </p>
           </div>

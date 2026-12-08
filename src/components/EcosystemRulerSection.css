@@ -2,8 +2,8 @@
   background-color: var(--c-light-pink);
   position: relative;
   overflow: hidden;
-  padding-top: 5rem;
-  padding-bottom: 10rem;
+  padding-top: 4.5rem;
+  padding-bottom: 5.5rem;
 }
 
 .zonr-ecosystem__blue-bottom {
@@ -75,13 +75,13 @@
 
 .zonr-ecosystem__title {
   color: var(--c-red);
-  max-width: 68rem;
-  margin-top: 2rem;
+  max-width: 54rem;
+  margin-top: 1rem;
 }
 
 .zonr-ruler-wrap {
   width: 100%;
-  margin-top: 5.5rem;
+  margin-top: 2.5rem;
   position: relative;
 }
 
@@ -142,12 +142,12 @@
 
 .zonr-quote-stage {
   position: relative;
-  margin-top: 3.5rem;
+  margin-top: 2rem;
   width: 100%;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 2rem;
+  gap: 1.5rem;
 }
 
 .zonr-quote-arrow {

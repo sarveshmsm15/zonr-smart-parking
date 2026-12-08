@@ -39,8 +39,8 @@ export default function BlueMarketplaceSection({ onOpenPartner }) {
         <div style={{ display: 'flex', justifyContent: 'center', marginTop: '0.65rem' }}>
           <ArrowDown size={20} />
         </div>
-        <h2 className="h2 zonr-blue-section__title">HAVE A SPACE OR CHARGER?</h2>
-        <p className="p1-medium" style={{ maxWidth: '42rem', margin: '1rem auto 1.75rem' }}>
+        <h2 className="h4 zonr-blue-section__title">HAVE A SPACE OR CHARGER?</h2>
+        <p className="p2-medium" style={{ maxWidth: '40rem', margin: '0.75rem auto 1.25rem', lineHeight: '145%' }}>
           WE WELCOME PRIVATE PARKING OWNERS, HOMEOWNERS WITH AUTHORISED EV CHARGERS, APARTMENT
           ASSOCIATIONS, MALLS, HOSPITALS, OPERATORS, MENTORS &amp; EARLY-STAGE INVESTORS.
         </p>
@@ -56,11 +56,11 @@ export default function BlueMarketplaceSection({ onOpenPartner }) {
       </div>
 
       <div className="zonr-blue-grid-header">
-        <Zap size={28} />
-        <h3 className="h4" style={{ marginTop: '0.75rem' }}>
+        <Zap size={24} />
+        <h3 className="h5" style={{ marginTop: '0.5rem' }}>
           FLEXIBLE PARKING &amp; HOSTING
         </h3>
-        <p className="p2-medium" style={{ marginTop: '0.5rem', opacity: 0.9 }}>
+        <p className="p3-medium" style={{ marginTop: '0.35rem', opacity: 0.9 }}>
           SHORT STAYS. EXTENDED STAYS. AUTHORISED SHARED CHARGING.
         </p>
       </div>
