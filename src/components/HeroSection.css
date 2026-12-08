@@ -1,7 +1,7 @@
 .zonr-hero {
   background-color: var(--c-gray1);
   min-height: 100vh;
-  padding: 5.5rem 2rem 5.5rem;
+  padding: 6.25rem 2rem 5.5rem;
   position: relative;
   overflow: hidden;
   display: flex;
@@ -33,13 +33,13 @@
     align-items: center;
     text-align: center;
     gap: 1.25rem;
-    margin-top: 0.75rem;
+    margin-top: 0.5rem;
   }
 }
 
 .zonr-hero__title-left {
   color: var(--c-red);
-  max-width: 42rem;
+  max-width: 44rem;
 }
 
 .zonr-hero__title-right {
