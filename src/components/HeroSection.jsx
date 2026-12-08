@@ -24,18 +24,10 @@ export default function HeroSection({ onScrollTo, onOpenPartner }) {
 
   return (
     <section id="hero" ref={heroRef} className="zonr-hero">
-      <div className="zonr-hero__bg-media" aria-hidden="true">
-        <img
-          src="./images/smart-building-hero.jpg"
-          alt="ZONR modern multi-storey smart parking and EV charging facility"
-        />
-        <div className="zonr-hero__bg-overlay" />
-      </div>
-
       <div className="zonr-hero__top-row">
         <div className="zonr-hero__title-left hero-anim">
-          <p className="p3-medium zonr-hero__kicker">WILDARION TECHNOLOGIES PRESENTS</p>
-          <h1 className="h4">
+          <p className="p2-medium zonr-hero__kicker">WILDARION TECHNOLOGIES PRESENTS</p>
+          <h1 className="h1">
             PARKING
             <br />
             SMARTER.
@@ -43,19 +35,12 @@ export default function HeroSection({ onScrollTo, onOpenPartner }) {
         </div>
 
         <div className="zonr-hero__title-right hero-anim">
-          <p className="p3-medium zonr-hero__kicker">A CONNECTED PARKING &amp; EV CHARGING MARKETPLACE</p>
-          <h2 className="h4">
+          <p className="p2-medium zonr-hero__kicker">A CONNECTED PARKING &amp; EV CHARGING MARKETPLACE</p>
+          <h2 className="h2">
             CHARGING EASIER.
             <br />
             MOVING BETTER.
           </h2>
-        </div>
-      </div>
-
-      <div className="zonr-hero__center-spacer hero-anim">
-        <div className="zonr-hero__badge-float p2-medium">
-          <span className="zonr-hero__dot-live" />
-          <span>ZONR — SMART PARKING. SEAMLESS JOURNEYS.</span>
         </div>
       </div>
 
