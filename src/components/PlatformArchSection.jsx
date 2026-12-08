@@ -110,6 +110,40 @@ export default function PlatformArchSection() {
             ))}
           </div>
         </div>
+
+        <div className="zonr-qr-fullscreen">
+          <div>
+            <p className="p2-medium">PLATZZONR ANDROID APPLICATION</p>
+            <h3 className="h2" style={{ marginTop: '0.5rem' }}>
+              SCAN TO DOWNLOAD THE APP
+            </h3>
+          </div>
+
+          <a
+            href={ZONR_LINKS.playStore}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="zonr-qr-fullscreen__card"
+            title="Scan QR code to download PlatzZonr on Google Play"
+          >
+            <img
+              src="./images/platzzonr-qr.png"
+              alt="Scan QR code to download PlatzZonr app"
+              className="zonr-qr-fullscreen__img"
+            />
+          </a>
+
+          <PillButton
+            label="OPEN ON GOOGLE PLAY"
+            href={ZONR_LINKS.playStore}
+            target="_blank"
+            style={{
+              '--bg-btn-color': 'var(--c-red)',
+              '--text-btn-color': 'var(--c-dark-white)',
+              '--active-btn-color': 'var(--c-dark-red)'
+            }}
+          />
+        </div>
       </div>
     </section>
   );
