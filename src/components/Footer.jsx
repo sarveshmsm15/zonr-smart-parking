@@ -133,6 +133,23 @@ export default function Footer({ onScrollTo, onOpenPartner }) {
               WILDARION TECHNOLOGIES
             </a>
           </div>
+
+          <a
+            href={ZONR_LINKS.playStore}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="zonr-footer__qr-card"
+            title="Scan and download PlatzZonr on Google Play"
+          >
+            <img
+              src="./images/platzzonr-qr.png"
+              alt="Scan QR code to download PlatzZonr app"
+              className="zonr-footer__qr-img"
+            />
+            <span className="p3-medium" style={{ fontWeight: 700, color: 'var(--c-red)' }}>
+              SCAN &amp; DOWNLOAD THE APP
+            </span>
+          </a>
         </div>
       </div>
 

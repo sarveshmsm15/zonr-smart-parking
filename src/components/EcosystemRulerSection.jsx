@@ -13,6 +13,7 @@ export default function EcosystemRulerSection({ onScrollTo }) {
   const [modalOpen, setModalOpen] = useState(false);
   const [cursorPos, setCursorPos] = useState({ visible: false, x: 0, y: 0 });
   const trackRef = useRef(null);
+  const wheelLockRef = useRef(false);
 
   const current = ECOSYSTEM_STORIES[activeIdx];
 
@@ -106,12 +107,22 @@ export default function EcosystemRulerSection({ onScrollTo }) {
             <div
               key={current.id}
               className="zonr-quote-clickable zonr-quote-anim"
-              onClick={() => setModalOpen(true)}
-              onMouseMove={(e) => setCursorPos({ visible: true, x: e.clientX, y: e.clientY })}
+              onClick={() => {
+                setCursorPos({ visible: false, x: 0, y: 0 });
+                setModalOpen(true);
+              }}
+              onMouseMove={(e) => {
+                if (!modalOpen) setCursorPos({ visible: true, x: e.clientX, y: e.clientY });
+              }}
               onMouseLeave={() => setCursorPos((prev) => ({ ...prev, visible: false }))}
               role="button"
               tabIndex={0}
-              onKeyDown={(e) => e.key === 'Enter' && setModalOpen(true)}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter') {
+                  setCursorPos({ visible: false, x: 0, y: 0 });
+                  setModalOpen(true);
+                }
+              }}
             >
               <p className="p3-medium" style={{ marginBottom: '0.5rem', opacity: 0.85 }}>
                 {current.title}
@@ -148,7 +159,7 @@ export default function EcosystemRulerSection({ onScrollTo }) {
         </div>
       </div>
 
-      {cursorPos.visible && (
+      {cursorPos.visible && !modalOpen && (
         <div
           className="zonr-cursor-float"
           style={{ left: `${cursorPos.x}px`, top: `${cursorPos.y}px` }}
@@ -159,9 +170,52 @@ export default function EcosystemRulerSection({ onScrollTo }) {
       )}
 
       {modalOpen && (
-        <div className="zonr-story-modal" role="dialog" aria-modal="true" aria-label={current.title}>
+        <div
+          className="zonr-story-modal"
+          role="dialog"
+          aria-modal="true"
+          aria-label={current.title}
+          onWheel={(e) => {
+            if (Math.abs(e.deltaY) > 25 && !wheelLockRef.current) {
+              wheelLockRef.current = true;
+              if (e.deltaY > 0) jumpToIdx(activeIdx + 1);
+              else jumpToIdx(activeIdx - 1);
+              setTimeout(() => {
+                wheelLockRef.current = false;
+              }, 320);
+            }
+          }}
+        >
           <div className="zonr-story-modal__header">
-            <span className="p2-medium">{current.shortName}</span>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+              <button
+                type="button"
+                onClick={() => jumpToIdx(activeIdx - 1)}
+                aria-label="Previous scenario"
+                style={{
+                  color: 'var(--c-dark-white)',
+                  display: 'flex',
+                  alignItems: 'center',
+                  padding: '0.25rem'
+                }}
+              >
+                <ArrowLeft size={18} />
+              </button>
+              <span className="p2-medium">{current.shortName}</span>
+              <button
+                type="button"
+                onClick={() => jumpToIdx(activeIdx + 1)}
+                aria-label="Next scenario"
+                style={{
+                  color: 'var(--c-dark-white)',
+                  display: 'flex',
+                  alignItems: 'center',
+                  padding: '0.25rem'
+                }}
+              >
+                <ArrowRight size={18} />
+              </button>
+            </div>
             <button
               type="button"
               className="zonr-story-modal__close"

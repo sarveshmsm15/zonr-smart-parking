@@ -41,9 +41,40 @@
 
 .zonr-footer__links-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 2rem;
   align-content: start;
+}
+
+@media (max-width: 768px) {
+  .zonr-footer__links-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.zonr-footer__qr-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.6rem;
+  padding: 0.9rem;
+  border-radius: 0.65rem;
+  background-color: #ffffff;
+  border: 1px solid rgba(227, 53, 41, 0.25);
+  width: fit-content;
+  transition: transform 0.25s var(--my-ease);
+}
+
+.zonr-footer__qr-card:hover {
+  transform: scale(1.03);
+}
+
+.zonr-footer__qr-img {
+  width: 7.5rem;
+  height: 7.5rem;
+  object-fit: contain;
+  display: block;
 }
 
 .zonr-footer__col {
