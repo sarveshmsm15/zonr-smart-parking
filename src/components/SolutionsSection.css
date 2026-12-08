@@ -1,14 +1,50 @@
+.zonr-solutions-track {
+  height: 360vh;
+  position: relative;
+  background-color: var(--c-light-pink);
+}
+
+@media (max-width: 1024px) {
+  .zonr-solutions-track {
+    height: auto;
+  }
+}
+
 .zonr-solutions {
   background-color: var(--c-light-pink);
   padding-top: 4.5rem;
   padding-bottom: 3rem;
-  position: relative;
+  position: sticky;
+  top: 0;
   overflow: hidden;
   width: 100%;
-  min-height: 100vh;
+  height: 100vh;
   display: flex;
   flex-direction: column;
   justify-content: center;
+}
+
+@media (max-width: 1024px) {
+  .zonr-solutions {
+    position: relative;
+    height: auto;
+    min-height: 100vh;
+  }
+}
+
+@keyframes solTextIn {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.zonr-solutions__anim-text {
+  animation: solTextIn 0.45s var(--my-ease) forwards;
 }
 
 .zonr-solutions__header {

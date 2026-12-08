@@ -35,9 +35,9 @@ export default function HeroSection({ onScrollTo, onOpenPartner }) {
         <div className="zonr-hero__title-right hero-anim">
           <p className="p2-medium zonr-hero__kicker">A CONNECTED PARKING &amp; EV CHARGING MARKETPLACE</p>
           <h2 className="h3">
-            CHARGING EASIER.
+            CHARGING EASIER
             <br />
-            MOVING BETTER.
+            MOVING BETTER
           </h2>
         </div>
       </div>
