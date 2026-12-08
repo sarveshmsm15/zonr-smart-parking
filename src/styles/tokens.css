@@ -1,0 +1,454 @@
+:root {
+  --my-ease: cubic-bezier(0.24, 1, 0.36, 1);
+  --transition: 0.5s ease-in-out;
+  --transition-fast: 0.3s ease-in-out;
+  --transition-slow: 0.8s ease-in-out;
+
+  /* Exact dontboardme.com color tokens */
+  --c-brown: #854720;
+  --c-light-brown: #925026;
+  --c-dark-brown: #693413;
+  --c-dark-yellow: #dcc060;
+  --c-yellow: #fff500;
+  --c-ultra-dark-yellow: #cfae3d;
+  --c-dark-yellow-04: #dcc06040;
+  --c-white: #f3f3f3;
+  --c-dark-white: #f6f6ed;
+  --c-dark-white2: #f3f0ef;
+  --c-light-purple: #e6dfe7;
+  --c-light-purple2: #ead9ec;
+  --c-light-purple3: #eacdef;
+  --c-light-purple4: #d8b3df;
+  --c-light-blue: #afd8fb;
+  --c-d-light-blue: #5b93b0;
+  --c-blue: #2b6786;
+  --c-dark-blue: #124e6d;
+  --c-gray: #f4f4ea;
+  --c-gray1: #f3f3e9;
+  --c-gray2: #ede2e2;
+  --c-red: #e33529;
+  --c-red2: #e93225;
+  --c-dark-red: #a02b22;
+  --c-light-pink: #f4ced3;
+  --c-pink: #f3c3cb;
+  --c-dark-pink: #f0b5be;
+  --c-light-pink2: #f6d2d8;
+  --c-light-pink3: #f6d1d8;
+
+  --z-header: 500;
+  --z-modal: 550;
+  --z-preloader: 1000;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-tap-highlight-color: transparent;
+  font-size: 1.1111111111vw;
+  font-family: 'DM Sans', 'Neue Montreal', -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: var(--c-gray1);
+  color: var(--c-red);
+  overflow-x: clip;
+}
+
+@media (min-width: 1920px) {
+  html,
+  body {
+    font-size: 21.3333px;
+  }
+}
+
+@media (max-width: 1024px) {
+  html,
+  body {
+    font-size: 4.2666666667vw;
+  }
+}
+
+body::-webkit-scrollbar {
+  display: none;
+}
+
+body {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+html.lenis {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+a,
+button {
+  -webkit-tap-highlight-color: transparent;
+  background: transparent;
+  border: none;
+  outline: none;
+  text-decoration: none;
+  color: inherit;
+  font-family: inherit;
+}
+
+@media (hover: hover) {
+  a,
+  button {
+    cursor: pointer;
+  }
+}
+
+button:disabled,
+a:disabled {
+  pointer-events: none;
+}
+
+img,
+svg {
+  display: block;
+}
+
+/* Typography Scale matching dontboardme.com */
+.h0 {
+  font-family: 'Bayon', sans-serif;
+  font-size: 16rem;
+  font-weight: 400;
+  letter-spacing: -0.32rem;
+  line-height: 78%;
+  text-transform: uppercase;
+}
+
+@media (max-width: 1024px) {
+  .h0 {
+    font-size: 5.5rem;
+    letter-spacing: -0.11rem;
+  }
+}
+
+.h1 {
+  font-family: 'Bayon', sans-serif;
+  font-size: 12.5rem;
+  font-weight: 400;
+  letter-spacing: -0.25rem;
+  line-height: 78%;
+  text-transform: uppercase;
+}
+
+@media (max-width: 1024px) {
+  .h1 {
+    font-size: 4.75rem;
+    letter-spacing: -0.095rem;
+  }
+}
+
+.h2 {
+  font-family: 'Bayon', sans-serif;
+  font-size: 9.75rem;
+  font-weight: 400;
+  letter-spacing: -0.195rem;
+  line-height: 78%;
+  text-transform: uppercase;
+}
+
+@media (max-width: 1024px) {
+  .h2 {
+    font-size: 4.25rem;
+    letter-spacing: -0.085rem;
+  }
+}
+
+.h3 {
+  font-family: 'Bayon', sans-serif;
+  font-size: 7.5rem;
+  font-weight: 400;
+  letter-spacing: -0.15rem;
+  line-height: 80%;
+  text-transform: uppercase;
+}
+
+@media (max-width: 1024px) {
+  .h3 {
+    font-size: 3.625rem;
+    letter-spacing: -0.0725rem;
+  }
+}
+
+.h4 {
+  font-family: 'Bayon', sans-serif;
+  font-size: 5.5rem;
+  font-weight: 400;
+  letter-spacing: -0.11rem;
+  line-height: 80%;
+  text-transform: uppercase;
+}
+
+@media (max-width: 1024px) {
+  .h4 {
+    font-size: 3.125rem;
+    letter-spacing: -0.0625rem;
+  }
+}
+
+.h5 {
+  font-family: 'Bayon', sans-serif;
+  font-size: 4.5rem;
+  font-weight: 400;
+  letter-spacing: -0.09rem;
+  line-height: 82%;
+  text-transform: uppercase;
+}
+
+@media (max-width: 1024px) {
+  .h5 {
+    font-size: 2.625rem;
+    letter-spacing: -0.0525rem;
+  }
+}
+
+.h6 {
+  font-family: 'Bayon', sans-serif;
+  font-size: 3.75rem;
+  font-weight: 400;
+  letter-spacing: -0.075rem;
+  line-height: 85%;
+  text-transform: uppercase;
+}
+
+@media (max-width: 1024px) {
+  .h6 {
+    font-size: 2.25rem;
+    letter-spacing: -0.045rem;
+  }
+}
+
+.h7 {
+  font-family: 'Bayon', sans-serif;
+  font-size: 3rem;
+  font-weight: 400;
+  letter-spacing: -0.06rem;
+  line-height: 90%;
+  text-transform: uppercase;
+}
+
+@media (max-width: 1024px) {
+  .h7 {
+    font-size: 2rem;
+    letter-spacing: -0.04rem;
+  }
+}
+
+.h8 {
+  font-family: 'Bayon', sans-serif;
+  font-size: 2.25rem;
+  font-weight: 400;
+  letter-spacing: -0.045rem;
+  line-height: 98%;
+  text-transform: uppercase;
+}
+
+@media (max-width: 1024px) {
+  .h8 {
+    font-size: 1.5rem;
+    letter-spacing: -0.03rem;
+  }
+}
+
+.h9 {
+  font-family: 'Bayon', sans-serif;
+  font-size: 1.625rem;
+  font-weight: 400;
+  letter-spacing: -0.0325rem;
+  line-height: 102%;
+  text-transform: uppercase;
+}
+
+@media (max-width: 1024px) {
+  .h9 {
+    font-size: 1.25rem;
+    letter-spacing: -0.025rem;
+  }
+}
+
+.h10 {
+  font-family: 'Bayon', sans-serif;
+  font-size: 1.125rem;
+  font-weight: 400;
+  letter-spacing: -0.02rem;
+  line-height: 105%;
+  text-transform: uppercase;
+}
+
+.p1-medium {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 135%;
+}
+
+.p1-bold {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 125%;
+  text-transform: uppercase;
+}
+
+.p2-medium,
+.p2-medium-u {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 115%;
+  text-transform: uppercase;
+}
+
+.p2-medium-u {
+  text-decoration: underline;
+}
+
+.p3-medium {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 500;
+  line-height: 115%;
+  text-transform: uppercase;
+}
+
+/* Signature Underline Hover */
+.underline-hover {
+  position: relative;
+  display: inline-block;
+}
+
+.underline-hover::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  right: 0;
+  width: 0;
+  height: 0.0625rem;
+  background-color: currentColor;
+  transition: all 0.3s ease-out;
+}
+
+@media (hover: hover) {
+  .underline-hover:hover::after {
+    left: 0;
+    right: unset;
+    width: 100%;
+  }
+}
+
+/* Signature Dot-Flip Pill Button */
+.pill-btn-trigger {
+  display: inline-block;
+  border: none;
+  background: transparent;
+}
+
+.pill-btn-trigger:hover > .button-wrap {
+  transform: scale(0.96);
+}
+
+.pill-btn-trigger:disabled > .button-wrap {
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+.button-wrap {
+  --self-bg-color: var(--bg-btn-color, var(--c-blue));
+  --self-active-color: var(--active-btn-color, var(--c-dark-blue));
+  --self-text-color: var(--text-btn-color, var(--c-dark-white));
+  background-color: var(--self-bg-color);
+  border-radius: 9.375rem;
+  overflow: hidden;
+  padding: 0.6875rem 1.25rem 0.625rem;
+  position: relative;
+  transition: all 0.2s ease-in;
+  width: 100%;
+}
+
+.button-wrap:active {
+  background-color: var(--self-active-color);
+}
+
+.button-wrap__content {
+  align-items: center;
+  display: flex;
+  justify-content: center;
+  margin: 0 auto;
+  width: max-content;
+}
+
+.button-wrap__text {
+  color: var(--self-text-color);
+  position: relative;
+  white-space: nowrap;
+}
+
+.button-wrap__left-circle,
+.button-wrap__right-circle {
+  height: 0.5rem;
+  position: relative;
+  transition: all 0.2s ease-in;
+}
+
+.button-wrap__right-circle {
+  margin-left: 0.4rem;
+  width: 0.5rem;
+}
+
+.button-wrap__left-circle {
+  margin-right: 0.4rem;
+  width: 0;
+  overflow: hidden;
+}
+
+.right-circle,
+.left-circle {
+  background-color: var(--self-text-color);
+  border-radius: 50%;
+  height: 0.5rem;
+  width: 0.5rem;
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.right-circle {
+  right: 0;
+}
+
+.left-circle {
+  left: 0;
+}
+
+@media (hover: hover) {
+  .button-wrap:hover .button-wrap__right-circle {
+    width: 0;
+    margin-left: 0;
+  }
+
+  .button-wrap:hover .button-wrap__left-circle {
+    width: 0.5rem;
+  }
+}

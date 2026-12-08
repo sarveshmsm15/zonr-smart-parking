@@ -1,0 +1,231 @@
+.zonr-solutions {
+  background-color: var(--c-light-pink);
+  padding-top: 5.5rem;
+  padding-bottom: 4rem;
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+}
+
+.zonr-solutions__header {
+  position: relative;
+  z-index: 3;
+  text-align: center;
+  padding: 0 1.5rem;
+}
+
+.zonr-solutions__title {
+  color: var(--c-red);
+}
+
+.zonr-solutions__arrow {
+  display: flex;
+  justify-content: center;
+  margin-top: 1.5rem;
+  color: var(--c-red);
+}
+
+.zonr-solutions__stage {
+  position: relative;
+  margin-top: 2.5rem;
+  min-height: 45rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@media (max-width: 1024px) {
+  .zonr-solutions__stage {
+    flex-direction: column;
+    min-height: auto;
+    gap: 2rem;
+    padding: 0 1rem;
+  }
+}
+
+.zonr-solutions__big-circle {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 95rem;
+  height: 95rem;
+  border-radius: 50%;
+  background-color: var(--c-pink);
+  z-index: 0;
+  pointer-events: none;
+}
+
+@media (max-width: 1024px) {
+  .zonr-solutions__big-circle {
+    width: 42rem;
+    height: 42rem;
+  }
+}
+
+.zonr-solutions__left-meta {
+  position: absolute;
+  left: 2rem;
+  top: 2rem;
+  bottom: 2rem;
+  width: 24rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  z-index: 3;
+}
+
+@media (max-width: 1024px) {
+  .zonr-solutions__left-meta {
+    position: relative;
+    left: unset;
+    top: unset;
+    bottom: unset;
+    width: 100%;
+    order: 2;
+    gap: 1rem;
+  }
+}
+
+.zonr-solutions__counter {
+  color: var(--c-red);
+  display: flex;
+  align-items: baseline;
+  gap: 0.25rem;
+}
+
+.zonr-solutions__progress {
+  width: 6.5rem;
+  height: 0.125rem;
+  background-color: rgba(255, 255, 255, 0.5);
+  overflow: hidden;
+  margin-bottom: 1.25rem;
+}
+
+.zonr-solutions__progress-fill {
+  height: 100%;
+  background-color: var(--c-red);
+  transition: width 0.45s var(--my-ease);
+}
+
+.zonr-solutions__circle-frame {
+  position: relative;
+  width: 39rem;
+  height: 39rem;
+  border-radius: 50%;
+  background-color: var(--c-light-pink2);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+  border: 0.25rem solid rgba(255, 255, 255, 0.55);
+  box-shadow: 0 24px 60px rgba(227, 53, 41, 0.12);
+}
+
+@media (max-width: 1024px) {
+  .zonr-solutions__circle-frame {
+    width: 20.5rem;
+    height: 20.5rem;
+    order: 1;
+  }
+}
+
+.zonr-solutions__circle-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transform: scale(1.06);
+  transition: opacity 0.9s var(--my-ease), transform 1.2s var(--my-ease);
+}
+
+.zonr-solutions__circle-img.is-active {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Tilted "Book Now / Get PlatzZonr" pill inside the stage */
+.zonr-solutions__tilted-cta {
+  position: absolute;
+  bottom: 2.25rem;
+  right: 22%;
+  z-index: 4;
+  transform: rotate(14deg);
+  transition: transform 0.25s ease-out;
+}
+
+@media (hover: hover) {
+  .zonr-solutions__tilted-cta:hover {
+    transform: rotate(6deg);
+  }
+}
+
+@media (max-width: 1024px) {
+  .zonr-solutions__tilted-cta {
+    position: relative;
+    bottom: unset;
+    right: unset;
+    transform: rotate(0deg);
+    order: 3;
+    margin-top: 0.5rem;
+  }
+}
+
+/* Orbital Toy / Feature Icon Selector on the right */
+.zonr-solutions__orbital {
+  position: absolute;
+  right: 2rem;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 1.125rem;
+  z-index: 3;
+}
+
+@media (max-width: 1024px) {
+  .zonr-solutions__orbital {
+    position: relative;
+    right: unset;
+    top: unset;
+    transform: none;
+    flex-direction: row;
+    justify-content: center;
+    order: 1;
+  }
+}
+
+.zonr-orbital-btn {
+  width: 5.75rem;
+  height: 5.75rem;
+  border-radius: 50%;
+  background-color: var(--c-gray2);
+  color: var(--c-red);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  border: 0.125rem solid transparent;
+  transition: all 0.3s var(--my-ease);
+}
+
+@media (max-width: 1024px) {
+  .zonr-orbital-btn {
+    width: 4.25rem;
+    height: 4.25rem;
+  }
+}
+
+.zonr-orbital-btn:hover {
+  transform: scale(1.06);
+}
+
+.zonr-orbital-btn.is-active {
+  border-color: var(--c-red);
+  background-color: var(--c-dark-white);
+  box-shadow: 0 10px 24px rgba(227, 53, 41, 0.16);
+}

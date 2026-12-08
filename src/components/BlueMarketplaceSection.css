@@ -1,0 +1,167 @@
+.zonr-blue-section {
+  background-color: var(--c-light-blue);
+  color: var(--c-blue);
+  position: relative;
+  overflow: hidden;
+  padding: 2rem 2rem 6rem;
+}
+
+@media (max-width: 1024px) {
+  .zonr-blue-section {
+    padding: 2rem 1rem 4.5rem;
+  }
+}
+
+.zonr-blue-section__consult {
+  text-align: center;
+  position: relative;
+  z-index: 2;
+  padding-bottom: 4.5rem;
+}
+
+.zonr-blue-section__title {
+  color: var(--c-blue);
+  max-width: 72rem;
+  margin: 1rem auto 0;
+}
+
+.zonr-blue-section__ball {
+  position: absolute;
+  width: 5.25rem;
+  height: 5.25rem;
+  pointer-events: none;
+  z-index: 1;
+}
+
+@media (max-width: 1024px) {
+  .zonr-blue-section__ball {
+    width: 3.5rem;
+    height: 3.5rem;
+  }
+}
+
+.zonr-blue-section__ball.b1 {
+  top: 2rem;
+  left: 6%;
+}
+.zonr-blue-section__ball.b2 {
+  top: 12rem;
+  right: 8%;
+}
+.zonr-blue-section__ball.b3 {
+  top: 26rem;
+  left: 14%;
+}
+.zonr-blue-section__ball.b4 {
+  bottom: 8rem;
+  right: 12%;
+}
+
+.zonr-blue-grid-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin-top: 2rem;
+  position: relative;
+  z-index: 2;
+}
+
+.zonr-blue-cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+  margin-top: 2.5rem;
+  position: relative;
+  z-index: 2;
+}
+
+@media (max-width: 1024px) {
+  .zonr-blue-cards {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+}
+
+.zonr-flex-card {
+  background-color: var(--c-dark-white);
+  border-radius: 0.625rem;
+  padding: 2.25rem 1.5rem;
+  min-height: 25rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  text-align: center;
+  position: relative;
+  color: var(--c-blue);
+}
+
+@media (max-width: 1024px) {
+  .zonr-flex-card {
+    min-height: auto;
+    gap: 1.5rem;
+  }
+}
+
+.zonr-flex-card__popular {
+  position: absolute;
+  top: 0.85rem;
+  right: 0.85rem;
+  background-color: var(--c-dark-blue);
+  color: var(--c-dark-white);
+  padding: 0.35rem 0.65rem;
+  border-radius: 999px;
+}
+
+.zonr-flex-card--solid {
+  background-color: var(--c-blue);
+  color: var(--c-dark-white);
+}
+
+.zonr-circle-arrow-btn {
+  width: 8.5rem;
+  height: 8.5rem;
+  border-radius: 50%;
+  background-color: var(--c-d-light-blue);
+  color: var(--c-dark-white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s ease-in;
+}
+
+.zonr-flex-card--solid:hover .zonr-circle-arrow-btn svg {
+  transform: translateX(0.5rem);
+}
+
+.zonr-circle-arrow-btn svg {
+  transition: transform 0.2s ease-in;
+}
+
+/* Business Model 5-Stream Grid */
+.zonr-biz-streams {
+  margin-top: 4.5rem;
+  position: relative;
+  z-index: 2;
+}
+
+.zonr-biz-streams__grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0.875rem;
+  margin-top: 1.5rem;
+}
+
+@media (max-width: 1024px) {
+  .zonr-biz-streams__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.zonr-biz-stream-item {
+  background-color: rgba(246, 246, 237, 0.72);
+  border-radius: 0.5rem;
+  padding: 1.35rem 1.15rem;
+  border: 1px solid rgba(43, 103, 134, 0.16);
+}
