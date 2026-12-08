@@ -57,7 +57,7 @@
 
 .zonr-cap-item {
   background-color: var(--c-gray1);
-  border: 1px solid rgba(227, 53, 41, 0.2);
+  border: 1px solid rgba(25, 132, 80, 0.2);
   border-radius: 0.5rem;
   padding: 1rem 0.85rem;
   text-align: center;
@@ -87,7 +87,7 @@
   border-radius: 0.75rem;
   overflow: hidden;
   aspect-ratio: 4 / 3;
-  border: 1px solid rgba(227, 53, 41, 0.18);
+  border: 1px solid rgba(25, 132, 80, 0.18);
   transition: transform 0.35s var(--my-ease);
 }
 
@@ -113,7 +113,7 @@
   max-width: 78rem;
   margin: 4.5rem auto 0;
   padding-top: 3rem;
-  border-top: 1px solid rgba(227, 53, 41, 0.25);
+  border-top: 1px solid rgba(25, 132, 80, 0.25);
 }
 
 .zonr-expansion__grid {
@@ -133,7 +133,7 @@
   padding: 1.25rem;
   border-radius: 0.5rem;
   background-color: var(--c-gray1);
-  border: 1px solid rgba(227, 53, 41, 0.16);
+  border: 1px solid rgba(25, 132, 80, 0.16);
 }
 
 .zonr-qr-fullscreen {
@@ -145,7 +145,7 @@
   text-align: center;
   padding: 5rem 2rem 4rem;
   margin-top: 3rem;
-  border-top: 1px solid rgba(227, 53, 41, 0.25);
+  border-top: 1px solid rgba(25, 132, 80, 0.25);
   gap: 2rem;
 }
 
@@ -161,8 +161,8 @@
   background-color: #ffffff;
   padding: 1.75rem;
   border-radius: 1.5rem;
-  border: 2px solid rgba(227, 53, 41, 0.28);
-  box-shadow: 0 24px 60px rgba(227, 53, 41, 0.12);
+  border: 2px solid rgba(25, 132, 80, 0.28);
+  box-shadow: 0 24px 60px rgba(25, 132, 80, 0.12);
   display: inline-flex;
   flex-direction: column;
   align-items: center;

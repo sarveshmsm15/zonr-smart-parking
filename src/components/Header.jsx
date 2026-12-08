@@ -15,22 +15,22 @@ function YellowOrb({ className }) {
   return (
     <span className={`menu-hover-orb ${className}`} aria-hidden="true">
       <svg viewBox="0 0 54 54" fill="none">
-        <circle cx="27" cy="27" r="18.4" fill="#FFF500" />
+        <circle cx="27" cy="27" r="18.4" fill="#41DC8E" />
         <path
           d="M16 12C22 13 31 18 32 28C32 37 24 42 18 44"
-          stroke="#A7A238"
+          stroke="#198450"
           strokeWidth="0.9"
           strokeLinecap="round"
         />
         <path
           d="M39 12C36 16 34 23 39 30C41 32 42 34 44 36"
-          stroke="#A7A238"
+          stroke="#198450"
           strokeWidth="0.9"
           strokeLinecap="round"
         />
         <path
           d="M45 24C39 27 23 32 9 30"
-          stroke="#A7A238"
+          stroke="#198450"
           strokeWidth="0.9"
           strokeLinecap="round"
         />
@@ -67,9 +67,9 @@ export default function Header({ onOpenPartner, onScrollTo }) {
           aria-label="ZONR Home"
         >
           <svg width="42" height="28" viewBox="0 0 42 28" fill="none">
-            <rect x="1" y="5" width="40" height="18" rx="9" stroke="#E33529" strokeWidth="2.2" />
-            <circle cx="13" cy="14" r="4.5" fill="#E33529" />
-            <path d="M23 9L29 9L23 19L29 19" stroke="#E33529" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+            <rect x="1" y="5" width="40" height="18" rx="9" stroke="#198450" strokeWidth="2.2" />
+            <circle cx="13" cy="14" r="4.5" fill="#198450" />
+            <path d="M23 9L29 9L23 19L29 19" stroke="#198450" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
           <div className="zonr-header__wordmark">
             <span className="h10" style={{ letterSpacing: '0.02em' }}>ZONR</span>

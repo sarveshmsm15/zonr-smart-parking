@@ -143,7 +143,7 @@ export default function PartnerModal({ isOpen, onClose }) {
             backgroundColor: 'var(--c-gray1)',
             padding: '1.75rem',
             borderRadius: '0.75rem',
-            border: '1px solid rgba(227,53,41,0.2)'
+            border: '1px solid rgba(25, 132, 80,0.2)'
           }}
         >
           {/* Honeypot field */}
@@ -168,7 +168,7 @@ export default function PartnerModal({ isOpen, onClose }) {
               style={{
                 padding: '0.75rem 0.9rem',
                 borderRadius: '0.4rem',
-                border: '1px solid rgba(227,53,41,0.35)',
+                border: '1px solid rgba(25, 132, 80,0.35)',
                 backgroundColor: '#fff',
                 color: '#222',
                 fontSize: '0.95rem'
@@ -188,7 +188,7 @@ export default function PartnerModal({ isOpen, onClose }) {
                 style={{
                   padding: '0.75rem 0.9rem',
                   borderRadius: '0.4rem',
-                  border: '1px solid rgba(227,53,41,0.35)',
+                  border: '1px solid rgba(25, 132, 80,0.35)',
                   backgroundColor: '#fff',
                   color: '#222',
                   fontSize: '0.95rem'
@@ -206,7 +206,7 @@ export default function PartnerModal({ isOpen, onClose }) {
                 style={{
                   padding: '0.75rem 0.9rem',
                   borderRadius: '0.4rem',
-                  border: '1px solid rgba(227,53,41,0.35)',
+                  border: '1px solid rgba(25, 132, 80,0.35)',
                   backgroundColor: '#fff',
                   color: '#222',
                   fontSize: '0.95rem'
@@ -223,7 +223,7 @@ export default function PartnerModal({ isOpen, onClose }) {
               style={{
                 padding: '0.75rem 0.9rem',
                 borderRadius: '0.4rem',
-                border: '1px solid rgba(227,53,41,0.35)',
+                border: '1px solid rgba(25, 132, 80,0.35)',
                 backgroundColor: '#fff',
                 color: '#222',
                 fontSize: '0.95rem'
@@ -247,7 +247,7 @@ export default function PartnerModal({ isOpen, onClose }) {
               style={{
                 padding: '0.75rem 0.9rem',
                 borderRadius: '0.4rem',
-                border: '1px solid rgba(227,53,41,0.35)',
+                border: '1px solid rgba(25, 132, 80,0.35)',
                 backgroundColor: '#fff',
                 color: '#222',
                 fontSize: '0.95rem'
@@ -264,7 +264,7 @@ export default function PartnerModal({ isOpen, onClose }) {
                 padding: '0.75rem 1rem',
                 borderRadius: '0.45rem',
                 backgroundColor:
-                  status.type === 'success' ? 'rgba(43, 103, 134, 0.12)' : 'rgba(227, 53, 41, 0.12)',
+                  status.type === 'success' ? 'rgba(43, 103, 134, 0.12)' : 'rgba(25, 132, 80, 0.12)',
                 color: status.type === 'success' ? 'var(--c-blue)' : 'var(--c-red)'
               }}
             >

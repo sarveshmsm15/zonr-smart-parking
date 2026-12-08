@@ -4,36 +4,9 @@ import PillButton from './PillButton';
 import { FLEX_CARDS, BUSINESS_STREAMS, ZONR_LINKS } from '../data/zonrData';
 import './BlueMarketplaceSection.css';
 
-function YellowTennisBall({ className }) {
-  return (
-    <div className={`zonr-blue-section__ball ${className}`} aria-hidden="true">
-      <svg viewBox="0 0 54 54" fill="none">
-        <circle cx="27" cy="27" r="24" fill="#FFF500" />
-        <path
-          d="M12 12C20 14 29 20 30 30C30 39 22 44 14 46"
-          stroke="#A7A238"
-          strokeWidth="1.2"
-          strokeLinecap="round"
-        />
-        <path
-          d="M42 10C36 16 33 24 40 34C43 38 45 41 48 43"
-          stroke="#A7A238"
-          strokeWidth="1.2"
-          strokeLinecap="round"
-        />
-      </svg>
-    </div>
-  );
-}
-
 export default function BlueMarketplaceSection({ onOpenPartner }) {
   return (
     <section id="partner-section" className="zonr-blue-section">
-      <YellowTennisBall className="b1" />
-      <YellowTennisBall className="b2" />
-      <YellowTennisBall className="b3" />
-      <YellowTennisBall className="b4" />
-
       <div className="zonr-blue-section__consult">
         <p className="p2-medium">LET&apos;S BUILD THE NETWORK TOGETHER</p>
         <div style={{ display: 'flex', justifyContent: 'center', marginTop: '0.65rem' }}>

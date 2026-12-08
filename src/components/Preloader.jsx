@@ -75,16 +75,16 @@ export default function Preloader({ onComplete }) {
     >
       <div ref={ballRef} style={{ marginBottom: '1.25rem' }}>
         <svg width="64" height="64" viewBox="0 0 54 54" fill="none">
-          <circle cx="27" cy="27" r="22" fill="#FFF500" />
+          <circle cx="27" cy="27" r="22" fill="#CBF5DD" />
           <path
             d="M14 14C22 18 28 24 27 36"
-            stroke="#A7A238"
+            stroke="#2EB774"
             strokeWidth="1.2"
             strokeLinecap="round"
           />
           <path
             d="M40 14C34 20 33 28 40 38"
-            stroke="#A7A238"
+            stroke="#2EB774"
             strokeWidth="1.2"
             strokeLinecap="round"
           />
@@ -92,7 +92,7 @@ export default function Preloader({ onComplete }) {
             x="27"
             y="32"
             textAnchor="middle"
-            fill="#E33529"
+            fill="#198450"
             fontFamily="Bayon, sans-serif"
             fontSize="16"
           >

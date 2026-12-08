@@ -256,7 +256,7 @@ export default function EcosystemRulerSection({ onScrollTo }) {
                   style={{
                     marginTop: '1.25rem',
                     paddingTop: '1rem',
-                    borderTop: '1px solid rgba(227,53,41,0.25)'
+                    borderTop: '1px solid rgba(25, 132, 80,0.25)'
                   }}
                 >
                   {current.disclaimer}
