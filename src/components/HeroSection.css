@@ -1,7 +1,7 @@
 .zonr-hero {
   background-color: var(--c-gray1);
   min-height: 100vh;
-  padding: 6.25rem 2rem 5.5rem;
+  padding: 5.5rem 2rem 5.5rem;
   position: relative;
   overflow: hidden;
   display: flex;
@@ -46,7 +46,7 @@
   color: var(--c-red);
   text-align: right;
   max-width: 44rem;
-  margin-top: 3.5rem;
+  margin-top: 2rem;
 }
 
 @media (max-width: 1024px) {

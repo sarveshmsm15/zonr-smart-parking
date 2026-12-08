@@ -27,14 +27,14 @@ export default function HeroSection({ onScrollTo, onOpenPartner }) {
       <div className="zonr-hero__top-row">
         <div className="zonr-hero__title-left hero-anim">
           <p className="p2-medium zonr-hero__kicker">WILDARION TECHNOLOGIES PRESENTS</p>
-          <h1 className="h4">
+          <h1 className="h3">
             Smart Parking &amp; EV Mobility Marketplace
           </h1>
         </div>
 
         <div className="zonr-hero__title-right hero-anim">
           <p className="p2-medium zonr-hero__kicker">A CONNECTED PARKING &amp; EV CHARGING MARKETPLACE</p>
-          <h2 className="h2">
+          <h2 className="h3">
             CHARGING EASIER.
             <br />
             MOVING BETTER.
