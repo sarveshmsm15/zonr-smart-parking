@@ -1,9 +1,49 @@
+.zonr-ecosystem-track {
+  height: 440vh;
+  position: relative;
+  background-color: var(--c-light-pink);
+}
+
+@media (max-width: 1024px) {
+  .zonr-ecosystem-track {
+    height: 360vh;
+  }
+}
+
 .zonr-ecosystem {
   background-color: var(--c-light-pink);
-  position: relative;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100dvh;
   overflow: hidden;
   padding-top: 4.5rem;
-  padding-bottom: 5.5rem;
+  padding-bottom: 2.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+@media (max-width: 1024px) {
+  .zonr-ecosystem {
+    padding-top: 4rem;
+    padding-bottom: 1.5rem;
+  }
+}
+
+@keyframes ecoFadeSlide {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.zonr-quote-anim {
+  animation: ecoFadeSlide 0.4s var(--my-ease) forwards;
 }
 
 .zonr-ecosystem__blue-bottom {
@@ -87,7 +127,7 @@
 
 @media (max-width: 1024px) {
   .zonr-ruler-wrap {
-    margin-top: 3.5rem;
+    margin-top: 1.5rem;
   }
 }
 
@@ -100,8 +140,8 @@
 
 @media (max-width: 1024px) {
   .zonr-ruler-track {
-    grid-template-columns: repeat(4, minmax(5.5rem, 1fr));
-    row-gap: 1.25rem;
+    grid-template-columns: repeat(4, minmax(4.25rem, 1fr));
+    row-gap: 0.65rem;
   }
 }
 

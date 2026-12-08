@@ -1,114 +1,150 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ArrowDown, ArrowLeft, ArrowRight, X } from 'lucide-react';
 import PillButton from './PillButton';
 import { ECOSYSTEM_STORIES } from '../data/zonrData';
 import './EcosystemRulerSection.css';
 
+gsap.registerPlugin(ScrollTrigger);
+
 export default function EcosystemRulerSection({ onScrollTo }) {
   const [activeIdx, setActiveIdx] = useState(0);
   const [modalOpen, setModalOpen] = useState(false);
   const [cursorPos, setCursorPos] = useState({ visible: false, x: 0, y: 0 });
+  const trackRef = useRef(null);
 
   const current = ECOSYSTEM_STORIES[activeIdx];
 
-  const handlePrev = () =>
-    setActiveIdx((prev) => (prev - 1 + ECOSYSTEM_STORIES.length) % ECOSYSTEM_STORIES.length);
-  const handleNext = () => setActiveIdx((prev) => (prev + 1) % ECOSYSTEM_STORIES.length);
+  useEffect(() => {
+    const ctx = gsap.context(() => {
+      ScrollTrigger.create({
+        trigger: trackRef.current,
+        start: 'top top',
+        end: 'bottom bottom',
+        scrub: true,
+        onUpdate: (self) => {
+          const total = ECOSYSTEM_STORIES.length;
+          const idx = Math.min(total - 1, Math.floor(self.progress * total));
+          setActiveIdx((prev) => (prev !== idx ? idx : prev));
+        }
+      });
+    }, trackRef);
+
+    return () => ctx.revert();
+  }, []);
+
+  const jumpToIdx = (idx) => {
+    const clamped = (idx + ECOSYSTEM_STORIES.length) % ECOSYSTEM_STORIES.length;
+    setActiveIdx(clamped);
+    if (trackRef.current) {
+      const rect = trackRef.current.getBoundingClientRect();
+      const trackTop = window.scrollY + rect.top;
+      const scrollable = trackRef.current.offsetHeight - window.innerHeight;
+      if (scrollable > 0) {
+        const targetY = trackTop + (clamped / ECOSYSTEM_STORIES.length) * scrollable + 8;
+        window.scrollTo({ top: targetY, behavior: 'smooth' });
+      }
+    }
+  };
 
   return (
-    <section id="ecosystem" className="zonr-ecosystem">
-      <div className="zonr-ecosystem__blue-bottom" aria-hidden="true" />
-      <div className="zonr-ecosystem__big-pink" aria-hidden="true" />
-      <div className="zonr-ecosystem__big-cream" aria-hidden="true" />
+    <section id="ecosystem" ref={trackRef} className="zonr-ecosystem-track">
+      <div className="zonr-ecosystem">
+        <div className="zonr-ecosystem__blue-bottom" aria-hidden="true" />
+        <div className="zonr-ecosystem__big-pink" aria-hidden="true" />
+        <div className="zonr-ecosystem__big-cream" aria-hidden="true" />
 
-      <div className="zonr-ecosystem__content">
-        <p className="p2-medium" style={{ color: 'var(--c-red)' }}>
-          PROBLEMS ARE CONNECTED OPPORTUNITIES
-        </p>
-        <div style={{ color: 'var(--c-red)', marginTop: '0.75rem' }}>
-          <ArrowDown size={20} />
-        </div>
-        <h2 className="h4 zonr-ecosystem__title">
-          PARKING &amp; EV CHARGING, CONNECTED.
-        </h2>
-
-        <div className="zonr-ruler-wrap">
-          <p className="p2-medium" style={{ color: 'var(--c-red)', marginBottom: '1.25rem' }}>
-            EXPLORE THE 08 ECOSYSTEM SCENARIOS
+        <div className="zonr-ecosystem__content">
+          <p className="p2-medium" style={{ color: 'var(--c-red)' }}>
+            PROBLEMS ARE CONNECTED OPPORTUNITIES
           </p>
-
-          <div className="zonr-ruler-track">
-            {ECOSYSTEM_STORIES.map((story, idx) => (
-              <button
-                key={story.id}
-                type="button"
-                className="zonr-ruler-node"
-                onClick={() => setActiveIdx(idx)}
-              >
-                <div className="zonr-ruler-line">
-                  <span className={`zonr-ruler-dot ${idx === activeIdx ? 'is-active' : ''}`} />
-                </div>
-                <span className="p3-medium" style={{ marginTop: '0.75rem', fontWeight: 700 }}>
-                  {story.num}
-                </span>
-                <span className="p3-medium" style={{ marginTop: '0.15rem' }}>
-                  {story.shortName}
-                </span>
-              </button>
-            ))}
+          <div style={{ color: 'var(--c-red)', marginTop: '0.5rem' }}>
+            <ArrowDown size={18} />
           </div>
-        </div>
+          <h2 className="h4 zonr-ecosystem__title">
+            PARKING &amp; EV CHARGING, CONNECTED.
+          </h2>
 
-        <div className="zonr-quote-stage">
-          <button
-            type="button"
-            className="zonr-quote-arrow"
-            onClick={handlePrev}
-            aria-label="Previous scenario"
-          >
-            <ArrowLeft size={18} />
-          </button>
+          <div className="zonr-ruler-wrap">
+            <p className="p3-medium" style={{ color: 'var(--c-red)', marginBottom: '0.85rem' }}>
+              EXPLORE THE 08 ECOSYSTEM SCENARIOS
+            </p>
 
-          <div
-            className="zonr-quote-clickable"
-            onClick={() => setModalOpen(true)}
-            onMouseMove={(e) => setCursorPos({ visible: true, x: e.clientX, y: e.clientY })}
-            onMouseLeave={() => setCursorPos((prev) => ({ ...prev, visible: false }))}
-            role="button"
-            tabIndex={0}
-            onKeyDown={(e) => e.key === 'Enter' && setModalOpen(true)}
-          >
-            <p className="p3-medium" style={{ marginBottom: '0.75rem', opacity: 0.85 }}>
-              {current.title}
-            </p>
-            <blockquote className="h7" style={{ lineHeight: '98%' }}>
-              {current.headline}
-            </blockquote>
-            <p className="p3-medium" style={{ marginTop: '1rem', textDecoration: 'underline' }}>
-              READ FULL SCENARIO ({current.num} / 0{ECOSYSTEM_STORIES.length})
-            </p>
+            <div className="zonr-ruler-track">
+              {ECOSYSTEM_STORIES.map((story, idx) => (
+                <button
+                  key={story.id}
+                  type="button"
+                  className="zonr-ruler-node"
+                  onClick={() => jumpToIdx(idx)}
+                >
+                  <div className="zonr-ruler-line">
+                    <span className={`zonr-ruler-dot ${idx === activeIdx ? 'is-active' : ''}`} />
+                  </div>
+                  <span className="p3-medium" style={{ marginTop: '0.55rem', fontWeight: 700 }}>
+                    {story.num}
+                  </span>
+                  <span className="p3-medium" style={{ marginTop: '0.1rem' }}>
+                    {story.shortName}
+                  </span>
+                </button>
+              ))}
+            </div>
           </div>
 
-          <button
-            type="button"
-            className="zonr-quote-arrow"
-            onClick={handleNext}
-            aria-label="Next scenario"
-          >
-            <ArrowRight size={18} />
-          </button>
-        </div>
+          <div className="zonr-quote-stage">
+            <button
+              type="button"
+              className="zonr-quote-arrow"
+              onClick={() => jumpToIdx(activeIdx - 1)}
+              aria-label="Previous scenario"
+            >
+              <ArrowLeft size={18} />
+            </button>
 
-        <div style={{ marginTop: '3rem' }}>
-          <PillButton
-            label="PARTNER & DURATIONS"
-            onClick={() => onScrollTo?.('#partner-section')}
-            style={{
-              '--bg-btn-color': 'var(--c-blue)',
-              '--text-btn-color': 'var(--c-dark-white)',
-              '--active-btn-color': 'var(--c-dark-blue)'
-            }}
-          />
+            <div
+              key={current.id}
+              className="zonr-quote-clickable zonr-quote-anim"
+              onClick={() => setModalOpen(true)}
+              onMouseMove={(e) => setCursorPos({ visible: true, x: e.clientX, y: e.clientY })}
+              onMouseLeave={() => setCursorPos((prev) => ({ ...prev, visible: false }))}
+              role="button"
+              tabIndex={0}
+              onKeyDown={(e) => e.key === 'Enter' && setModalOpen(true)}
+            >
+              <p className="p3-medium" style={{ marginBottom: '0.5rem', opacity: 0.85 }}>
+                {current.title}
+              </p>
+              <blockquote className="h7" style={{ lineHeight: '98%' }}>
+                {current.headline}
+              </blockquote>
+              <p className="p3-medium" style={{ marginTop: '0.85rem', textDecoration: 'underline' }}>
+                READ FULL SCENARIO ({current.num} / 0{ECOSYSTEM_STORIES.length})
+              </p>
+            </div>
+
+            <button
+              type="button"
+              className="zonr-quote-arrow"
+              onClick={() => jumpToIdx(activeIdx + 1)}
+              aria-label="Next scenario"
+            >
+              <ArrowRight size={18} />
+            </button>
+          </div>
+
+          <div style={{ marginTop: '1.75rem' }}>
+            <PillButton
+              label="PARTNER & DURATIONS"
+              onClick={() => onScrollTo?.('#partner-section')}
+              style={{
+                '--bg-btn-color': 'var(--c-blue)',
+                '--text-btn-color': 'var(--c-dark-white)',
+                '--active-btn-color': 'var(--c-dark-blue)'
+              }}
+            />
+          </div>
         </div>
       </div>
 
